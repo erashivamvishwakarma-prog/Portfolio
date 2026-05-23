@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Shivam Vishwakarma Full Stack Web Developer Portfolio">
+
+    <meta name="keywords"
+          content="Shivam Vishwakarma, ASP.NET Developer, Full Stack Developer, Portfolio">
+
+    <meta name="author"
+          content="Shivam Vishwakarma">
+
+    <title>Shivam Vishwakarma | Portfolio</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            overflow-x:hidden;
+            width:100%;
+        }
+
+        /* Navbar */
+
+        .navbar{
+            background:rgba(15,23,42,0.95);
+            backdrop-filter:blur(10px);
+            z-index:9999;
+        }
+
+        .navbar-brand{
+            font-size:28px;
+            font-weight:700;
+            color:#38bdf8 !important;
+        }
+
+        .nav-link{
+            color:white !important;
+            margin-left:15px;
+            transition:0.3s;
+        }
+
+        .nav-link:hover{
+            color:#38bdf8 !important;
+        }
+
+        .navbar-toggler{
+            border:none;
+            box-shadow:none !important;
+        }
+
+        /* Hero */
+
+        .hero{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            background:linear-gradient(to right,#0f172a,#1e293b);
+            padding-top:120px;
+            padding-bottom:50px;
+        }
+
+        .hero h1{
+            font-size:60px;
+            font-weight:700;
+        }
+
+        .hero h1 span{
+            color:#38bdf8;
+        }
+
+        .hero h3{
+            margin-top:15px;
+            color:#cbd5e1;
+        }
+
+        .hero p{
+            margin-top:20px;
+            color:#94a3b8;
+            line-height:1.8;
+        }
+
+        .hero-img img{
+            width:340px;
+            max-width:100%;
+            height:auto;
+            border-radius:50%;
+            border:6px solid #38bdf8;
+            box-shadow:0 0 40px rgba(56,189,248,0.4);
+        }
+
+        /* Buttons */
+
+        .btn-custom{
+            background:#38bdf8;
+            color:white;
+            border:none;
+            padding:12px 28px;
+            border-radius:30px;
+            font-weight:600;
+            transition:0.4s;
+            margin-top:20px;
+            display:inline-block;
+        }
+
+        .btn-custom:hover{
+            background:#0ea5e9;
+            color:white;
+            transform:translateY(-3px);
+        }
+
+        /* Sections */
+
+        section{
+            padding:80px 0;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:60px;
+        }
+
+        .section-title h2{
+            font-size:42px;
+            color:#38bdf8;
+            font-weight:700;
+        }
+
+        .section-title p{
+            color:#94a3b8;
+        }
+
+        /* Cards */
+
+        .custom-card{
+            background:#1e293b;
+            padding:30px;
+            border-radius:20px;
+            transition:0.4s;
+            height:100%;
+        }
+
+        .custom-card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 10px 25px rgba(56,189,248,0.2);
+        }
+
+        .custom-card i{
+            font-size:40px;
+            color:#38bdf8;
+            margin-bottom:20px;
+        }
+
+        .custom-card p{
+            color:#cbd5e1;
+        }
+
+        /* Skills */
+
+        .skill-box{
+            margin-bottom:25px;
+        }
+
+        .progress{
+            height:12px;
+            border-radius:20px;
+            background:#334155;
+            overflow:hidden;
+        }
+
+        .progress-bar{
+            width:0;
+            background:#38bdf8;
+            transition:2s;
+        }
+
+        /* Projects */
+
+        .project-card{
+            background:#1e293b;
+            border-radius:20px;
+            overflow:hidden;
+            transition:0.4s;
+            height:100%;
+        }
+
+        .project-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .project-content{
+            padding:25px;
+        }
+
+        /* Certificates */
+
+        #certificates .custom-card{
+            padding:20px;
+        }
+
+        #certificates .custom-card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+            border-radius:12px;
+        }
+
+        /* Contact */
+
+        .contact-box{
+            background:#1e293b;
+            padding:40px;
+            border-radius:20px;
+        }
+
+        .contact-box p{
+            font-size:18px;
+            margin-bottom:20px;
+            word-break:break-word;
+        }
+
+        .contact-box i{
+            color:#38bdf8;
+            margin-right:10px;
+        }
+
+        /* Footer */
+
+        footer{
+            background:#020617;
+            text-align:center;
+            padding:20px;
+            color:#94a3b8;
+        }
+
+        /* Preloader */
+
+        #preloader{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100vh;
+            background:#020617;
+            z-index:999999;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+        }
+
+        .loader{
+            position:relative;
+            width:120px;
+            height:120px;
+        }
+
+        .loader span{
+            position:absolute;
+            width:100%;
+            height:100%;
+            border:4px solid transparent;
+            border-top:4px solid #38bdf8;
+            border-radius:50%;
+            animation:rotate 1.5s linear infinite;
+        }
+
+        .loader span:nth-child(2){
+            width:90px;
+            height:90px;
+            top:15px;
+            left:15px;
+            border-top:4px solid #0ea5e9;
+            animation-duration:2s;
+        }
+
+        .loader span:nth-child(3){
+            width:60px;
+            height:60px;
+            top:30px;
+            left:30px;
+            border-top:4px solid #7dd3fc;
+            animation-duration:1s;
+        }
+
+        @keyframes rotate{
+
+            100%{
+                transform:rotate(360deg);
+            }
+
+        }
+
+        .loading-text{
+            margin-top:30px;
+            color:#38bdf8;
+            letter-spacing:5px;
+            font-size:22px;
+            font-weight:600;
+            animation:glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow{
+
+            from{
+                text-shadow:0 0 10px #38bdf8;
+            }
+
+            to{
+                text-shadow:
+                0 0 20px #38bdf8,
+                0 0 40px #38bdf8;
+            }
+
+        }
+
+        /* Responsive */
+
+        @media(max-width:991px){
+
+            .navbar-collapse{
+                background:#1e293b;
+                padding:20px;
+                border-radius:15px;
+                margin-top:15px;
+            }
+
+            .nav-link{
+                margin-left:0;
+                padding:10px 0;
+            }
+
+        }
+
+        @media(max-width:768px){
+
+            .hero{
+                text-align:center;
+                padding-top:140px;
+            }
+
+            .hero h1{
+                font-size:36px;
+            }
+
+            .hero h3{
+                font-size:20px;
+            }
+
+            .hero-img{
+                margin-top:40px;
+            }
+
+            .hero-img img{
+                width:220px;
+            }
+
+            .section-title h2{
+                font-size:32px;
+            }
+
+            section{
+                padding:60px 0;
+            }
+
+            .contact-box{
+                padding:25px;
+            }
+
+            .btn-custom{
+                width:100%;
+                margin-bottom:10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Preloader -->
+
+    <div id="preloader">
+
+        <div class="loader">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+        <h2 class="loading-text">
+            SHIVAM PORTFOLIO
+        </h2>
+
+    </div>
+
+    <!-- Navbar -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                Shivam.
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav"
+                    aria-controls="navbarNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse"
+                 id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#certificates">Certificates</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <h1>
+                        Hi, I'm <span>Shivam Vishwakarma</span>
+                    </h1>
+
+                    <h3>
+                        Full Stack Web Developer | ASP .NET
+                    </h3>
+
+                    <p>
+                        Certified Full Stack Web Developer with practical experience
+                        in ASP .NET, C#, SQL Server, HTML, CSS, JavaScript and Bootstrap.
+                        Passionate about building modern and responsive web applications.
+                    </p>
+
+                    <a href="#contact"
+                       class="btn btn-custom">
+                        Hire Me
+                    </a>
+
+                </div>
+
+                <div class="col-lg-5 text-center hero-img">
+
+                    <img src="imgs/profile.jpeg"
+                         class="img-fluid"
+                         alt="Shivam Vishwakarma">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>About Me</h2>
+                <p>Know more about me</p>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-6 mb-4">
+
+                    <div class="custom-card">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <h4>Who Am I?</h4>
+
+                        <p class="mt-3">
+                            I am a passionate Full Stack Web Developer from Lucknow,
+                            Uttar Pradesh. I have hands-on experience in creating
+                            responsive websites and web applications.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6 mb-4">
+
+                    <div class="custom-card">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <h4>Education</h4>
+
+                        <p class="mt-3">
+                            Diploma in Computer Science Engineering
+                            (Currently Pursuing)
+                        </p>
+
+                        <p>
+                            Shri Ramswaroop Memorial University
+                        </p>
+
+                        <p>
+                            Class 10 Passed with 72%
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Skills</h2>
+                <p>Technologies I use</p>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-lg-6">
+
+                    <div class="skill-box">
+
+                        <h6>HTML / CSS</h6>
+
+                        <div class="progress">
+
+                            <div class="progress-bar skill-progress"
+                                 data-width="95%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="skill-box">
+
+                        <h6>Bootstrap</h6>
+
+                        <div class="progress">
+
+                            <div class="progress-bar skill-progress"
+                                 data-width="90%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="skill-box">
+
+                        <h6>JavaScript</h6>
+
+                        <div class="progress">
+
+                            <div class="progress-bar skill-progress"
+                                 data-width="80%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="skill-box">
+
+                        <h6>ASP .NET</h6>
+
+                        <div class="progress">
+
+                            <div class="progress-bar skill-progress"
+                                 data-width="88%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="skill-box">
+
+                        <h6>C#</h6>
+
+                        <div class="progress">
+
+                            <div class="progress-bar skill-progress"
+                                 data-width="85%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="skill-box">
+
+                        <h6>SQL Server</h6>
+
+                        <div class="progress">
+
+                            <div class="progress-bar skill-progress"
+                                 data-width="82%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Projects</h2>
+                <p>My recent work</p>
+
+            </div>
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8">
+
+                    <div class="project-card">
+
+                        <div class="project-content">
+
+                            <h3>SV Online Shopping</h3>
+
+                            <p class="mt-3">
+                                Fully functional E-Commerce website developed using
+                                ASP .NET, C#, SQL Server, HTML, CSS and Bootstrap.
+                            </p>
+
+                            <ul>
+                                <li>User Login & Registration</li>
+                                <li>Shopping Cart</li>
+                                <li>Admin Panel</li>
+                                <li>Responsive Design</li>
+                            </ul>
+
+                            <button class="btn btn-custom">
+                                Live Preview
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Certificates -->
+
+    <section id="certificates">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Certifications</h2>
+                <p>Training & achievements</p>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="custom-card text-center">
+
+                        <img src="imgs/webd.jpeg"
+                             alt="Website Designing Certificate">
+
+                        <br><br>
+
+                        <i class="fa-solid fa-certificate"></i>
+
+                        <h5>Website Designing</h5>
+
+                        <p>SKARTIA Computers, Lucknow</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="custom-card text-center">
+
+                        <img src="imgs/net.jpg"
+                             alt="ASP.NET Certificate">
+
+                        <br><br>
+
+                        <i class="fa-solid fa-laptop-code"></i>
+
+                        <h5>ASP .NET Training</h5>
+
+                        <p>6-Week Live Project Training</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4 mb-4">
+
+                    <div class="custom-card text-center">
+
+                        <img src="imgs/word.jpeg"
+                             alt="Microsoft Office Certificate">
+
+                        <br><br>
+
+                        <i class="fa-solid fa-award"></i>
+
+                        <h5>Microsoft Office</h5>
+
+                        <p>Grade A+ Certification</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>Contact Me</h2>
+                <p>Let's work together</p>
+
+            </div>
+
+            <div class="row justify-content-center">
+
+                <div class="col-lg-8">
+
+                    <div class="contact-box">
+
+                        <p>
+                            <i class="fa-solid fa-phone"></i>
+                            +91 9250166429
+                        </p>
+
+                        <p>
+                            <i class="fa-solid fa-envelope"></i>
+                            era.shivamvishwakarma@gmail.com
+                        </p>
+
+                        <p>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Lucknow, Uttar Pradesh
+                        </p>
+
+                        <div class="mt-4">
+
+                            <a href="#"
+                               class="btn btn-custom me-2">
+
+                                <i class="fab fa-linkedin"></i>
+                                LinkedIn
+
+                            </a>
+
+                            <a href="#"
+                               class="btn btn-custom">
+
+                                <i class="fab fa-github"></i>
+                                GitHub
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        © 2026 Shivam Vishwakarma | Portfolio Website
+
+    </footer>
+
+    <!-- jQuery -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        // Preloader
+
+        $(window).on("load", function () {
+
+            $("#preloader").fadeOut(1000);
+
+            window.scrollTo(0, 0);
+
+        });
+
+        // Mobile Navbar Close
+
+        $('.nav-link').click(function () {
+
+            $('.navbar-collapse').removeClass('show');
+
+        });
+
+        // Progress Bar Animation
+
+        $(window).scroll(function () {
+
+            let skillsTop = $("#skills").offset().top;
+            let skillsHeight = $("#skills").outerHeight();
+
+            let scrollTop = $(window).scrollTop();
+            let windowHeight = $(window).height();
+
+            if (scrollTop + windowHeight > skillsTop &&
+                scrollTop < skillsTop + skillsHeight) {
+
+                $(".skill-progress").each(function () {
+
+                    let width = $(this).attr("data-width");
+
+                    $(this).css("width", width);
+
+                });
+
+            }
+            else {
+
+                $(".skill-progress").css("width", "0");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
